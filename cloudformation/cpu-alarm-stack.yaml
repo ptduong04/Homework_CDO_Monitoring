@@ -1,0 +1,94 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CloudWatch CPU Alarm with SNS Email Notification'
+
+Parameters:
+  EmailAddress:
+    Type: String
+    Description: Email address to receive alarm notifications
+    AllowedPattern: ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
+    ConstraintDescription: Must be a valid email address
+  
+  InstanceId:
+    Type: String
+    Description: EC2 Instance ID to monitor
+    AllowedPattern: ^i-[a-z0-9]{8,17}$
+    ConstraintDescription: Must be a valid EC2 instance ID (e.g., i-1234567890abcdef0)
+  
+  CPUThreshold:
+    Type: Number
+    Default: 80
+    Description: CPU utilization threshold percentage
+    MinValue: 1
+    MaxValue: 100
+  
+  AlarmPeriod:
+    Type: Number
+    Default: 300
+    Description: Period in seconds (300 = 5 minutes)
+    AllowedValues: [60, 300, 600, 900, 1800, 3600]
+  
+  AlarmEvaluationPeriods:
+    Type: Number
+    Default: 1
+    Description: Number of periods to evaluate
+    MinValue: 1
+    MaxValue: 10
+
+Resources:
+  # SNS Topic for Email Notifications
+  CPUAlarmTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: EC2-CPU-Alert-Topic
+      DisplayName: EC2 CPU Alert
+      Subscription:
+        - Endpoint: !Ref EmailAddress
+          Protocol: email
+      Tags:
+        - Key: Name
+          Value: EC2-CPU-Alert-Topic
+        - Key: Purpose
+          Value: CloudWatch CPU Alarm Notification
+
+  # CloudWatch Alarm for High CPU
+  HighCPUAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: EC2-High-CPU-Alert
+      AlarmDescription: !Sub 'Alert when CPU exceeds ${CPUThreshold}% for ${AlarmPeriod} seconds'
+      MetricName: CPUUtilization
+      Namespace: AWS/EC2
+      Statistic: Average
+      Period: !Ref AlarmPeriod
+      EvaluationPeriods: !Ref AlarmEvaluationPeriods
+      Threshold: !Ref CPUThreshold
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: InstanceId
+          Value: !Ref InstanceId
+      AlarmActions:
+        - !Ref CPUAlarmTopic
+      OKActions:
+        - !Ref CPUAlarmTopic
+      TreatMissingData: missing
+
+Outputs:
+  SNSTopicARN:
+    Description: ARN of the SNS Topic
+    Value: !Ref CPUAlarmTopic
+    Export:
+      Name: !Sub '${AWS::StackName}-SNSTopicARN'
+  
+  AlarmName:
+    Description: Name of the CloudWatch Alarm
+    Value: !Ref HighCPUAlarm
+    Export:
+      Name: !Sub '${AWS::StackName}-AlarmName'
+  
+  SubscriptionEmail:
+    Description: Email address subscribed to receive notifications
+    Value: !Ref EmailAddress
+  
+  Instructions:
+    Description: Next steps
+    Value: 'Check your email to confirm SNS subscription!'

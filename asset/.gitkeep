@@ -1,0 +1,34 @@
+# Asset folder for screenshots
+
+## COMPACT VERSION (8 ảnh - RECOMMENDED)
+
+Place your screenshots here with these exact names:
+
+01_sns_subscription_confirmed.png
+02_confirmation_email.png
+03_alarm_configuration.png
+04_alarm_created.png
+05_high_cpu_metrics.png
+06_alarm_triggered.png
+07_alarm_email.png
+08_alarm_history.png
+
+## FULL VERSION (15 ảnh - optional)
+
+If you want detailed version, use these names:
+
+01_sns_topic_created.png
+02_subscription_pending.png
+03_confirmation_email.png
+04_subscription_confirmed.png
+05_metric_selection.png
+06_alarm_conditions.png
+07_alarm_actions.png
+08_alarm_created.png
+09_stress_test_running.png
+10_high_cpu_metrics.png
+11_alarm_triggered.png
+12_alarm_state_history.png
+13_alarm_email_received.png
+14_ok_email_received.png
+15_alarm_back_to_ok.png

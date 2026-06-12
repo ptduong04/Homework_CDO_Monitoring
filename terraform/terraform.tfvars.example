@@ -1,0 +1,13 @@
+# AWS Configuration
+aws_region = "ap-southeast-1"
+
+# Email for notifications
+email_address = "your-email@example.com"
+
+# EC2 Instance to monitor
+instance_id = "i-1234567890abcdef0"
+
+# Alarm thresholds
+cpu_threshold      = 80
+alarm_period       = 300  # 5 minutes
+evaluation_periods = 1

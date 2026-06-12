@@ -1,0 +1,41 @@
+# Terraform files
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+*.tfplan
+
+# AWS credentials
+.aws/
+credentials
+config
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Private keys
+*.pem
+*.key
+
+# Screenshots (if contain sensitive info)
+# screenshots/*.png
+
+# Environment variables
+.env
+.env.local
+
+# Backup files
+*.bak
+*.backup
